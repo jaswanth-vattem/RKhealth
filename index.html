@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RK Health - Patient Reminder Dashboard</title>
+    <meta name="description" content="RK Health is a responsive patient reminder and healthcare record system." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="lockScreen" class="lock-screen">
+      <div class="lock-card">
+        <h1>RK Health</h1>
+        <p>Secure patient reminder dashboard</p>
+        <input id="passcodeInput" type="password" placeholder="Enter passcode" />
+        <button id="unlockBtn" class="btn btn-primary">Unlock Dashboard</button>
+        <small>Try: rkhealth</small>
+      </div>
+    </div>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">🩺</div>
+          <div>
+            <h2>RK Health</h2>
+            <p>Digital care companion</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#appointments">Appointments</a>
+          <a href="#medications">Medications</a>
+          <a href="#summary">AI Summary</a>
+          <a href="#report">Report</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <h3>Quick Actions</h3>
+          <ul>
+            <li>Track medicine reminders</li>
+            <li>Store visit notes</li>
+            <li>Generate printable reports</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Patient reminder dashboard</p>
+            <h1>Stay organized with every visit and medicine.</h1>
+          </div>
+          <div class="topbar-actions">
+            <input id="backendUrl" type="text" placeholder="Google Apps Script URL" />
+            <button id="syncBtn" class="btn btn-secondary">Sync to Cloud</button>
+            <button id="logoutBtn" class="btn btn-outline">Lock</button>
+          </div>
+        </header>
+
+        <section id="overview" class="hero-card">
+          <div class="hero-copy">
+            <h2>Welcome back, patient</h2>
+            <p>Organize appointments, monitor medication schedules, and keep your health records accessible in one place.</p>
+          </div>
+          <div class="stats-grid">
+            <article>
+              <strong id="appointmentCount">0</strong>
+              <span>Appointments</span>
+            </article>
+            <article>
+              <strong id="medicationCount">0</strong>
+              <span>Medicines</span>
+            </article>
+            <article>
+              <strong id="summaryCount">0</strong>
+              <span>AI summaries</span>
+            </article>
+            <article>
+              <strong id="complianceCount">0%</strong>
+              <span>Compliance</span>
+            </article>
+          </div>
+        </section>
+
+        <section id="appointments" class="content-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Appointments</p>
+              <h3>Doctor visit planner</h3>
+            </div>
+            <select id="appointmentFilter">
+              <option value="all">All</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <form id="appointmentForm" class="grid-form">
+            <input name="patientName" placeholder="Patient name" required />
+            <input name="doctorName" placeholder="Doctor name" required />
+            <input name="date" type="date" required />
+            <input name="time" type="time" required />
+            <input name="title" placeholder="Title" required />
+            <textarea name="notes" placeholder="Notes"></textarea>
+            <button class="btn btn-primary" type="submit">Save Appointment</button>
+          </form>
+
+          <div id="appointmentList" class="list-stack"></div>
+        </section>
+
+        <section id="medications" class="content-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Medication reminders</p>
+              <h3>Care schedule tracking</h3>
+            </div>
+            <select id="medicationFilter">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <form id="medicationForm" class="grid-form">
+            <input name="medicineName" placeholder="Medicine name" required />
+            <input name="dosage" placeholder="Dosage" required />
+            <input name="timing" placeholder="Timing" required />
+            <input name="phoneNumber" placeholder="Phone number" />
+            <textarea name="notes" placeholder="Reminder notes"></textarea>
+            <button class="btn btn-primary" type="submit">Add Reminder</button>
+          </form>
+
+          <div id="medicationList" class="list-stack"></div>
+        </section>
+
+        <section id="summary" class="content-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">AI-assisted summary</p>
+              <h3>Generate a patient-friendly summary</h3>
+            </div>
+            <button id="summarizeBtn" class="btn btn-secondary">Generate Summary</button>
+          </div>
+          <div id="summaryOutput" class="summary-output">No summary generated yet.</div>
+        </section>
+
+        <section id="report" class="content-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Health report</p>
+              <h3>Printable view for doctors and personal records</h3>
+            </div>
+            <button id="printReportBtn" class="btn btn-secondary">Print Report</button>
+          </div>
+          <div id="reportOutput" class="report-output"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
